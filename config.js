@@ -81,7 +81,7 @@ export const DEFAULT_CONFIG = {
   // 예약할 수 있는 기간. 달력에서 아예 못 고르게 막는 값이라 경고가 아니라 제한이다.
   stay: {
     limitDates: true,
-    maxAheadMonths: 1, // 오늘부터 한 달 뒤까지만
+    maxAheadMonths: 1, // 입실일은 오늘부터 한 달 뒤까지만(퇴실일은 maxNights만 따른다)
     minNights: 1,
     maxNights: 2,      // 퇴실일은 입실일 +1 ~ +2일
   },

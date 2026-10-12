@@ -359,7 +359,14 @@ function renderCalendar() {
   const firstWeekday = new Date(calYear, calMonth, 1).getDay();
   const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
   const min = config.stay.limitDates ? todayMidnight() : null;
-  const max = config.stay.limitDates ? lastSelectable() : null;
+  // 한 달 제한은 입실일에만 걸린다(관리사무소 확인). 퇴실일을 고르는 중이면
+  // 입실일 +maxNights까지 열어 둔다 — 11/12 입실이면 11/14 퇴실도 된다.
+  let max = config.stay.limitDates ? lastSelectable() : null;
+  if (max && pickStart && !pickEnd) {
+    const [y, m, d] = pickStart.split('-').map(Number);
+    const lastOut = new Date(y, m - 1, d + config.stay.maxNights);
+    if (lastOut > max) max = lastOut;
+  }
 
   // 선택 가능한 범위 밖의 달로는 넘어가지 못하게 막는다.
   if (min) $('prevBtn').disabled = new Date(calYear, calMonth, 1) <= new Date(min.getFullYear(), min.getMonth(), 1);
