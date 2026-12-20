@@ -18,8 +18,23 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: write
     timeout-minutes: 5
     steps:
+      # GitHub은 60일 동안 커밋이 없는 저장소의 예약 워크플로를 끈다. 실제로
+      # 2026-10-12 이후 커밋이 없어 12-13·14에 두 워크플로가 꺼졌고, Supabase
+      # 접속이 끊겨 사흘 만에 일시정지 경고가 왔다. 켜진 워크플로에 enable을 다시
+      # 부르면 그 60일 시계가 초기화된다(keepalive-workflow 액션과 같은 방식).
+      # 빈 커밋으로 이력을 더럽히지 않으려고 API를 쓴다.
+      #
+      # 알림 단계보다 먼저 둔다. 텔레그램이 실패해도 이 단계는 이미 끝나 있다.
+      - name: 예약 워크플로 자동 꺼짐 방지
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for wf in usage-notify.yml config-sync.yml; do
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/$wf/enable"
+          done
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
