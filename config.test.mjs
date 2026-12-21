@@ -49,7 +49,7 @@ test('요금표 기본값이 기존 RATE와 같다', () => {
   assert.equal(p.weekend, 40000);
   assert.equal(p.extraPerPersonNight, 5000);
   assert.equal(p.basePeople, 2);
-  assert.deepEqual(p.peopleOptions, [2, 3, 4]);
+  assert.deepEqual(p.peopleOptions, [1, 2, 3, 4]);
   assert.deepEqual(p.weekendDays, [0, 5, 6]); // 일·금·토
 });
 
@@ -140,8 +140,8 @@ test('printed가 없으면 true로 취급하고, false면 좌표는 남긴다', 
 });
 
 test('peopleOptions가 비었거나 숫자가 아니면 기본값으로 복귀한다', () => {
-  assert.deepEqual(normalizeConfig({ pricing: { peopleOptions: [] } }).pricing.peopleOptions, [2, 3, 4]);
-  assert.deepEqual(normalizeConfig({ pricing: { peopleOptions: ['둘'] } }).pricing.peopleOptions, [2, 3, 4]);
+  assert.deepEqual(normalizeConfig({ pricing: { peopleOptions: [] } }).pricing.peopleOptions, [1, 2, 3, 4]);
+  assert.deepEqual(normalizeConfig({ pricing: { peopleOptions: ['둘'] } }).pricing.peopleOptions, [1, 2, 3, 4]);
 });
 
 test('요금이 음수거나 숫자가 아니면 기본값으로 복귀한다', () => {

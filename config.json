@@ -209,6 +209,7 @@
     "extraPerPersonNight": 5000,
     "basePeople": 2,
     "peopleOptions": [
+      1,
       2,
       3,
       4

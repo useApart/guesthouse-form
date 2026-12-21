@@ -75,7 +75,7 @@ export const DEFAULT_CONFIG = {
     weekendDays: [0, 5, 6], // getDay() 기준: 0=일, 5=금, 6=토
     extraPerPersonNight: 5000,
     basePeople: 2,
-    peopleOptions: [2, 3, 4],
+    peopleOptions: [1, 2, 3, 4],
   },
 
   // 예약할 수 있는 기간. 달력에서 아예 못 고르게 막는 값이라 경고가 아니라 제한이다.
