@@ -1,27 +1,32 @@
 {
-  "version": 1,
-  "site": {
-    "org": "원흥LH13단지주거복지지원센터",
-    "title": "게스트하우스 신청서",
-    "phone": "031-965-7502"
-  },
   "form": {
     "image": "form.jpg",
     "width": 707,
     "height": 1000
   },
+  "site": {
+    "org": "원흥LH13단지주거복지지원센터",
+    "phone": "031-965-7502",
+    "title": "게스트하우스 신청서"
+  },
+  "stay": {
+    "maxNights": 2,
+    "minNights": 1,
+    "limitDates": true,
+    "maxAheadMonths": 1
+  },
   "fields": [
     {
       "id": "applyDate",
-      "label": "신청일",
-      "input": "date",
-      "width": "full",
       "rect": {
-        "x": 231,
-        "y": 198,
+        "h": 26,
         "w": 403,
-        "h": 26
+        "x": 231,
+        "y": 198
       },
+      "input": "date",
+      "label": "신청일",
+      "width": "full",
       "printed": true,
       "visible": true,
       "required": true,
@@ -30,167 +35,167 @@
     },
     {
       "id": "name",
-      "label": "성명",
-      "input": "text",
-      "width": "full",
       "rect": {
-        "x": 231,
-        "y": 228,
+        "h": 25,
         "w": 403,
-        "h": 25
+        "x": 231,
+        "y": 228
       },
+      "input": "text",
+      "label": "성명",
+      "width": "full",
+      "charset": "korean",
       "printed": true,
       "visible": true,
+      "remember": true,
       "required": true,
-      "placeholder": "",
       "maxlength": 20,
-      "charset": "korean",
-      "remember": true
+      "placeholder": ""
     },
     {
       "id": "unit",
-      "label": "동·호수",
-      "input": "unit",
-      "width": "half",
       "rect": {
-        "x": 231,
-        "y": 257,
+        "h": 26,
         "w": 403,
-        "h": 26
+        "x": 231,
+        "y": 257
       },
-      "printed": true,
-      "visible": true,
-      "required": true,
-      "dongStart": 1301,
+      "input": "unit",
+      "label": "동·호수",
+      "width": "half",
       "dongEnd": 1316,
+      "printed": true,
+      "tallBox": true,
+      "visible": true,
       "hoLength": 3,
       "remember": true,
-      "tallBox": true
+      "required": true,
+      "dongStart": 1301
     },
     {
       "id": "phone",
-      "label": "연락처",
-      "input": "phone",
-      "width": "half",
       "rect": {
-        "x": 231,
-        "y": 287,
+        "h": 25,
         "w": 403,
-        "h": 25
+        "x": 231,
+        "y": 287
       },
-      "printed": true,
-      "visible": true,
-      "required": true,
-      "placeholder": "",
-      "maxlength": 20,
+      "input": "phone",
+      "label": "연락처",
+      "width": "half",
       "charset": "any",
+      "printed": true,
+      "tallBox": true,
+      "visible": true,
       "remember": true,
-      "tallBox": true
+      "required": true,
+      "maxlength": 20,
+      "placeholder": ""
     },
     {
       "id": "checkIn",
-      "label": "입실일 (사용기간 시작)",
-      "input": "date",
-      "width": "half",
       "rect": null,
+      "input": "date",
+      "label": "입실일 (사용기간 시작)",
+      "width": "half",
+      "system": true,
       "printed": true,
       "visible": true,
       "required": true,
-      "system": true,
       "clearable": true,
       "defaultToday": false
     },
     {
       "id": "checkOut",
-      "label": "퇴실일 (사용기간 종료)",
-      "input": "date",
-      "width": "half",
       "rect": null,
+      "input": "date",
+      "label": "퇴실일 (사용기간 종료)",
+      "width": "half",
+      "system": true,
       "printed": true,
       "visible": true,
       "required": true,
-      "system": true,
       "clearable": true,
       "defaultToday": false
     },
     {
       "id": "period",
-      "label": "사용기간",
-      "input": null,
-      "width": "full",
       "rect": {
-        "x": 232,
-        "y": 323,
+        "h": 28,
         "w": 138,
-        "h": 28
+        "x": 232,
+        "y": 323
       },
-      "printed": true,
-      "visible": true,
-      "required": false,
+      "input": null,
+      "label": "사용기간",
+      "width": "full",
       "system": true,
-      "tallBox": true
+      "printed": true,
+      "tallBox": true,
+      "visible": true,
+      "required": false
     },
     {
       "id": "nights",
-      "label": "사용일수 (자동 계산)",
-      "input": "readout",
-      "width": "half",
       "rect": {
-        "x": 487,
-        "y": 323,
+        "h": 28,
         "w": 147,
-        "h": 28
+        "x": 487,
+        "y": 323
       },
+      "input": "readout",
+      "label": "사용일수 (자동 계산)",
+      "width": "half",
+      "suffix": "",
+      "system": true,
       "printed": true,
       "visible": true,
-      "required": false,
-      "system": true,
-      "suffix": ""
+      "required": false
     },
     {
       "id": "amount",
-      "label": "사용금액 (자동 계산)",
-      "input": "readout",
-      "width": "half",
       "rect": {
-        "x": 232,
-        "y": 355,
+        "h": 29,
         "w": 138,
-        "h": 29
+        "x": 232,
+        "y": 355
       },
+      "input": "readout",
+      "label": "사용금액 (자동 계산)",
+      "width": "half",
+      "suffix": "원",
+      "system": true,
       "printed": true,
       "visible": true,
-      "required": false,
-      "system": true,
-      "suffix": "원"
+      "required": false
     },
     {
       "id": "people",
-      "label": "사용인원",
-      "input": "choice",
-      "width": "half",
       "rect": {
-        "x": 487,
-        "y": 355,
+        "h": 29,
         "w": 147,
-        "h": 29
+        "x": 487,
+        "y": 355
       },
+      "input": "choice",
+      "label": "사용인원",
+      "width": "half",
+      "system": true,
       "printed": true,
       "visible": true,
-      "required": false,
-      "system": true
+      "required": false
     },
     {
       "id": "deposit",
-      "label": "은행입금일",
-      "input": "date",
-      "width": "half",
       "rect": {
-        "x": 232,
-        "y": 454,
+        "h": 34,
         "w": 138,
-        "h": 34
+        "x": 232,
+        "y": 454
       },
+      "input": "date",
+      "label": "은행입금일",
+      "width": "half",
       "printed": true,
       "visible": true,
       "required": false,
@@ -198,33 +203,6 @@
       "defaultToday": true
     }
   ],
-  "pricing": {
-    "weekday": 35000,
-    "weekend": 40000,
-    "weekendDays": [
-      0,
-      5,
-      6
-    ],
-    "extraPerPersonNight": 5000,
-    "basePeople": 2,
-    "peopleOptions": [
-      1,
-      2,
-      3,
-      4
-    ]
-  },
-  "stay": {
-    "limitDates": true,
-    "maxAheadMonths": 1,
-    "minNights": 1,
-    "maxNights": 2
-  },
-  "holiday": {
-    "enabled": true,
-    "eveOfHoliday": true
-  },
   "houses": [
     {
       "id": "a",
@@ -235,14 +213,35 @@
       "label": "B동"
     }
   ],
-  "reservation": {
-    "enabled": true,
-    "url": "https://lsigisvjyvogaxsibltw.supabase.co",
-    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzaWdpc3ZqeXZvZ2F4c2libHR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDU2NTAsImV4cCI6MjEwMDkyMTY1MH0.cwZ9oFJ64mBDy1Fde8_bymhJybrAyECoj03fWmhaztQ"
-  },
   "account": {
     "bank": "국민은행",
-    "number": "856901-00-129046",
-    "holder": "원흥LH13단지주거복지지원센터"
+    "holder": "원흥LH13단지주거복지지원센터",
+    "number": "856901-00-129046"
+  },
+  "holiday": {
+    "enabled": true,
+    "eveOfHoliday": true
+  },
+  "pricing": {
+    "weekday": 35000,
+    "weekend": 40000,
+    "basePeople": 2,
+    "weekendDays": [
+      0,
+      5,
+      6
+    ],
+    "peopleOptions": [
+      2,
+      3,
+      4
+    ],
+    "extraPerPersonNight": 5000
+  },
+  "version": 1,
+  "reservation": {
+    "url": "https://lsigisvjyvogaxsibltw.supabase.co",
+    "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxzaWdpc3ZqeXZvZ2F4c2libHR3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODUzNDU2NTAsImV4cCI6MjEwMDkyMTY1MH0.cwZ9oFJ64mBDy1Fde8_bymhJybrAyECoj03fWmhaztQ",
+    "enabled": true
   }
 }
